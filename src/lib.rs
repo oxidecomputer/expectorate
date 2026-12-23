@@ -163,7 +163,7 @@ pub(crate) fn assert_contents_impl<P: AsRef<Path>>(
                 let res = f.write(|f| {
                     // We're writing the contents out in one call, so there's no
                     // need to have a BufWriter wrapper.
-                    f.write(actual.as_bytes())
+                    f.write_all(actual.as_bytes())
                 });
                 if let Err(e) = res {
                     panic!("unable to write to {}: {}", path.display(), e);
